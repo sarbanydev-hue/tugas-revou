@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator Konversi Suhu - ReVou Mini Project</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: #f0f2f5; display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 20px; }
+        .wrapper { background: #ffffff; padding: 30px; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.1); width: 100%; max-width: 450px; }
+        h2 { text-align: center; color: #1a73e8; margin-bottom: 8px; }
+        .subtitle { text-align: center; font-size: 14px; color: #666; margin-bottom: 25px; line-height: 1.4; }
+        .input-group { margin-bottom: 20px; }
+        label { display: block; font-weight: 600; margin-bottom: 8px; color: #333; }
+        input[type="number"], textarea { width: 100%; padding: 12px; border: 2px solid #ccc; border-radius: 8px; font-size: 16px; outline: none; transition: border-color 0.2s; }
+        input[type="number"]:focus, textarea:focus { border-color: #1a73e8; }
+        textarea { resize: none; background-color: #f9f9f9; font-family: monospace; }
+        .btn-container { display: flex; gap: 10px; margin-bottom: 20px; }
+        button { flex: 1; padding: 12px; font-size: 16px; font-weight: bold; border: none; border-radius: 8px; cursor: pointer; transition: background 0.2s; }
+        .btn-calc { background-color: #1a73e8; color: white; }
+        .btn-calc:hover { background-color: #155cb4; }
+        .btn-reset { background-color: #e0e0e0; color: #333; }
+        .btn-reset:hover { background-color: #d5d5d5; }
+        .info-box { background-color: #e8f0fe; padding: 15px; border-radius: 8px; border-left: 5px solid #1a73e8; font-size: 14px; color: #3c4043; line-height: 1.5; }
+    </style>
+</head>
+<body>
+
+<div class="wrapper">
+    <h2>Kalkulator Suhu</h2>
+    <p class="subtitle">Masukkan suhu dalam Celsius (&deg;C) untuk mengetahui hasilnya dalam Fahrenheit (&deg;F)</p>
+    
+    <div class="input-group">
+        <label for="celsiusInput">Celsius (&deg;C):</label>
+        <input type="number" id="celsiusInput" placeholder="Contoh: 30">
+    </div>
+    
+    <div class="btn-container">
+        <button class="btn-calc" onclick="hitungKonversi()">Konversi</button>
+        <button class="btn-reset" onclick="hapusSemua()">Reset</button>
+    </div>
+    
+    <div class="input-group">
+        <label for="fahrenheitOutput">Fahrenheit (&deg;F):</label>
+        <input type="number" id="fahrenheitOutput" readonly placeholder="Hasil konversi">
+    </div>
+    
+    <div class="input-group">
+        <label for="caraKalkulasi">Cara Kalkulasi:</label>
+        <textarea id="caraKalkulasi" rows="3" readonly placeholder="Rumus perhitungan akan muncul di sini..."></textarea>
+    </div>
+
+    <div class="info-box">
+        <strong>Cara Konversi Dari Celsius (&deg;C) ke Fahrenheit (&deg;F):</strong><br>
+        Suhu <span style="font-style: italic;">S</span> dalam derajat Fahrenheit (&deg;F) sama dengan suhu <span style="font-style: italic;">S</span> dalam derajat Celsius (&deg;C) kali 9/5 tambah 32.
+    </div>
+</div>
+
+<script>
+    function hitungKonversi() {
+        let celsius = document.getElementById('celsiusInput').value;
+        
+        if (celsius === "") {
+            alert("Harap masukkan angka suhu Celsius terlebih dahulu!");
+            return;
+        }
+        
+        let cValue = parseFloat(celsius);
+        let fahrenheit = (cValue * 9/5) + 32;
+        
+        // Memasukkan hasil ke output box
+        document.getElementById('fahrenheitOutput').value = fahrenheit.toFixed(2);
+        
+        // Memasukkan teks cara kalkulasi
+        document.getElementById('caraKalkulasi').value = `${cValue}°C * (9/5) + 32 = ${fahrenheit.toFixed(2)}°F`;
+    }
+
+    function hapusSemua() {
+        document.getElementById('celsiusInput').value = "";
+        document.getElementById('fahrenheitOutput').value = "";
+        document.getElementById('caraKalkulasi').value = "";
+    }
+</script>
+
+</body>
+</html>
